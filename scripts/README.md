@@ -15,3 +15,5 @@ design decisions, and results are documented in
 | `stage3b_apply_adjudication.py` | Apply manual adjudication verdicts on ~500 borderline pairs | local |
 | `stage4_make_splits.py` | Freeze train / validation / test splits (seed 42) | local |
 | `finetune_main_model.py` | Continued fine-tuning + before/after evaluation (BLEU, chrF++, probe set) | Kaggle (T4) |
+| `linguistic_stats.py` | Linguistic counts on the released corpus: letters, look-alike characters, glottal stop, spelling variants, English words, numerals | local |
+| `linguistic_stats_extra.py` | Further counts: adapted and copied loans, counted months, rough topic groups, frequent sentence openings | local |
