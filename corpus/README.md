@@ -18,8 +18,9 @@ Columns:
                              AND verified by machine translation similarity
                              (8,268 pairs; est. precision ~95%+)
                     silver = verified by machine translation similarity or
-                             manual adjudication (5,391 pairs; slightly looser,
-                             may include partial correspondences)
+                             adjudication by a language model, not yet checked
+                             by a person (5,391 pairs; slightly looser, may
+                             include partial correspondences)
   kus_article       source article title on kus.wikipedia.org
   en_article        counterpart article title on en.wikipedia.org
   alignment_origin  which pipeline stage produced the pair
@@ -29,9 +30,9 @@ Method (in brief): all Kusaal Wikipedia articles were collected with their
 English counterparts via interlanguage links; sentences were aligned in three
 stages - (1) anchor matching on shared numbers, dates, proper names, and
 English loanwords, (2) verification by machine translation plus semantic
-similarity and character-overlap scoring, (3) manual adjudication of ~500
-borderline cases. Aligned pairs are deduplicated and were used to fine-tune
-the kusaal-nllb-600M translation model
+similarity and character-overlap scoring, (3) adjudication of ~500 borderline
+cases by a language model (not yet checked by a person). Aligned pairs are
+deduplicated and were used to fine-tune the kusaal-nllb-600M translation model
 (https://huggingface.co/PrinceAlhassanNasamu/kusaal-nllb-600M).
 
 Source text license: both Wikipedias publish under CC BY-SA 4.0; this derived
