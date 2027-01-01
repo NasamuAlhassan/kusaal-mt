@@ -17,9 +17,9 @@ Built by a native Kusaal speaker from Bawku, Ghana. Fine-tuned on a parallel cor
 The model was continued-trained on **13,659 new human-parallel sentence pairs**
 mined from Kusaal Wikipedia and its English counterparts (1,170 comparable
 article pairs, aligned by a shared-anchor + model-verification pipeline and
-partially human-adjudicated), plus a 6,917-sentence back-translation pool
-(real Kusaal, synthetic English, eng→kus direction only), mixed with the
-original corpus as replay.
+partially adjudicated by a language model, not yet checked by a person), plus
+a 6,917-sentence back-translation pool (real Kusaal, synthetic English,
+eng→kus direction only), mixed with the original corpus as replay.
 
 **Results** (beam 4, 1,000 sentences per test set per direction, sacreBLEU /
 chrF++ word_order=2):
@@ -122,10 +122,10 @@ trained on.
 
 The Wikipedia harvest was aligned by a three-stage pipeline: anchor matching
 (shared numbers, names, and loanwords), machine-translation verification
-(embedding cosine + chrF++ against candidate sentences), and human/LLM
-adjudication of borderline pairs. It is deduplicated against all prior
-training data, and a frozen 1,000-pair benchmark plus 500-pair validation
-split were held out before training.
+(embedding cosine + chrF++ against candidate sentences), and adjudication of
+borderline pairs by a language model (not yet checked by a person). It is
+deduplicated against all prior training data, and a frozen 1,000-pair
+benchmark plus 500-pair validation split were held out before training.
 
 ### Data pipeline
 

@@ -29,7 +29,8 @@ Stage 2 (Colab T4, ~1h): tekyerema translates ALL 21,539 kus sentences
 Stage 3 (local, seconds): final cut + dedup vs existing training data
         │   gold 8,268 · silver 5,148 · adjudication 503 · BT pool 6,762
         ▼
-Stage 3b: Claude adjudicates the 503 borderliners by hand
+Stage 3b: Claude (a language model) adjudicates the 503 borderliners
+            (not yet checked by a person)
             y 252 → +243 to silver · p 92 aside · n 159 → BT pool
         ═══════════════════════════════════════════════════════════
         FINAL: gold 8,268 · silver 5,391 · BT 6,917 · partial 92
@@ -259,13 +260,14 @@ All 21,539 input sentences accounted for exactly.
 
 ---
 
-## 6. Stage 3b — human(-ish) adjudication of the 503 borderliners
+## 6. Stage 3b — language-model adjudication of the 503 borderliners
 
 Every row judged by Claude with the Kusaal sentence, the machine translation,
 and the English candidate side by side — including directly decoding Kusaal
 spelled-out numerals (e.g. `tusa atan', kɔbisnu nɛ pisyuobʋ nɛ ayi` = 3,562)
 against the English figures. Verdict scheme: **y** genuine pair · **p** partial
-(one side states substantially more) · **n** not a pair.
+(one side states substantially more) · **n** not a pair. No person has checked
+these verdicts yet.
 
 **Verdicts:** y 252 (50%) · p 92 (18%) · n 159 (32%).
 Applied by `stage3b_apply_adjudication.py`: 243 y-rows promoted to silver

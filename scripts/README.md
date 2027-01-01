@@ -12,7 +12,7 @@ design decisions, and results are documented in
 | `stage1_anchor_align.py` | Clean, segment, and align sentences on shared anchors (numbers, names, loanwords) | local |
 | — (`notebooks/colab_align_stage1_stage2.ipynb`) | Verify anchor pairs and mine unmatched sentences with MT + embedding similarity + chrF++ | Colab (T4) |
 | `stage3_final_cut.py` | Route verdicts into gold / silver / adjudication / back-translation pool, dedup against prior training data | local |
-| `stage3b_apply_adjudication.py` | Apply manual adjudication verdicts on ~500 borderline pairs | local |
+| `stage3b_apply_adjudication.py` | Apply a language model's adjudication verdicts on ~500 borderline pairs (not yet checked by a person) | local |
 | `stage4_make_splits.py` | Freeze train / validation / test splits (seed 42) | local |
 | `finetune_main_model.py` | Continued fine-tuning + before/after evaluation (BLEU, chrF++, probe set) | Kaggle (T4) |
 | `linguistic_stats.py` | Linguistic counts on the released corpus: letters, look-alike characters, glottal stop, spelling variants, English words, numerals | local |
